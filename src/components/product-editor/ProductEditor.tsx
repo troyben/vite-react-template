@@ -232,7 +232,7 @@ const ProductEditor = forwardRef<ProductEditorHandle, ProductEditorProps>(functi
                   ? 'bg-background text-foreground shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
-              onClick={() => state.setType('window')}
+              onClick={() => state.handleTypeChange('window')}
             >
               Window
             </button>
