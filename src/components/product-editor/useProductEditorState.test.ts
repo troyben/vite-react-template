@@ -16,6 +16,13 @@ function Harness() {
 }
 
 describe('Material system selection', () => {
+  it('starts without an implicit material system and resets to no system', async () => {
+    expect(state.buildProductData()).toMatchObject({ type: 'window' });
+    expect(state.buildProductData().productFamily).toBeUndefined();
+    await act(() => state.handleMaterialSystemChange('window'));
+    await act(() => state.resetToDefaults());
+    expect(state.buildProductData().productFamily).toBeUndefined();
+  });
   it('selects the matching product type and operation and round-trips the family', async () => {
     for (const family of ['patio', 'galaxy', 'folding'] as const) {
       await act(() => state.handleMaterialSystemChange(family));
@@ -32,6 +39,10 @@ describe('Material system selection', () => {
     expect(state.buildProductData().productFamily).toBeUndefined();
     await act(() => state.handleMaterialSystemChange('patio'));
     await act(() => state.handleTypeChange('window'));
+    expect(state.buildProductData().productFamily).toBeUndefined();
+    await act(() => state.handleMaterialSystemChange('window'));
+    await act(() => state.handleTypeChange('door'));
+    expect(state.buildProductData()).toMatchObject({ type: 'door', doorType: 'hinged' });
     expect(state.buildProductData().productFamily).toBeUndefined();
   });
 });
