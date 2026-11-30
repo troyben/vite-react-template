@@ -61,7 +61,7 @@ export function useProductEditorState() {
 
   // Product state
   const [type, setType] = useState<'window' | 'door'>(DEFAULTS.type);
-  const [productFamily, setProductFamily] = useState<MaterialSystem | undefined>('window');
+  const [productFamily, setProductFamily] = useState<MaterialSystem | undefined>();
   const [doorType, setDoorType] = useState<'hinged' | 'sliding'>(DEFAULTS.doorType);
   const [windowType, setWindowType] = useState<'hinged' | 'sliding'>(DEFAULTS.windowType);
   const [width, setWidthState] = useState<number>(DEFAULTS.width);
@@ -257,7 +257,7 @@ export function useProductEditorState() {
   const resetToDefaults = useCallback(() => {
     setShapeState(DEFAULTS.shape);
     setType(DEFAULTS.type);
-    setProductFamily('window');
+    setProductFamily(undefined);
     setDoorType(DEFAULTS.doorType);
     setWindowType(DEFAULTS.windowType);
     setWidthState(DEFAULTS.width);
