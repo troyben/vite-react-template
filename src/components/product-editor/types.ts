@@ -60,7 +60,7 @@ export interface Connector {
 export interface ProductData {
   type: 'window' | 'door';
   productFamily?: import('@/services/materialSystems').MaterialSystem;
-  doorType?: 'hinged' | 'sliding';
+  doorType?: 'hinged' | 'sliding' | 'folding' | 'pivot';
   windowType?: 'hinged' | 'sliding'; // <-- Add this line
   width: number;
   height: number;

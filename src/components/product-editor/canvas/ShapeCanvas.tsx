@@ -14,7 +14,7 @@ import {
 import { getGlassSvgDefs, getPrintModeRenderColors } from './utils/glass-color';
 import { getRealVertices, scaleVertices, getShapePath } from './utils/shape-path';
 import { getPanelDividers, getPanelPolygonPoints, getPanelCenter } from './utils/panels';
-import { getOpeningIndicator } from './utils/opening-indicators';
+import { getOpeningIndicator, getDoorOperationIndicator } from './utils/opening-indicators';
 import { getOpening3D, getOpening3DLeafBounds } from './utils/opening-indicators-3d';
 import type { CanvasTool, PlacedArc } from './utils/canvas-tools';
 
@@ -57,6 +57,7 @@ export interface ShapeCanvasProps {
   openingPanels: number[];
   openingDirections: Record<number, string>;
   isSliding: boolean;
+  doorOperation?: 'hinged' | 'sliding' | 'folding' | 'pivot';
   panelDivisions?: Array<{
     panelIndex: number;
     horizontalCount: number;
@@ -131,6 +132,7 @@ const ShapeCanvas: React.FC<ShapeCanvasProps> = ({
   openingPanels,
   openingDirections,
   isSliding,
+  doorOperation,
   panelDivisions,
   panelDivisionHeights,
   panelDivisionWidths,
@@ -239,6 +241,7 @@ const ShapeCanvas: React.FC<ShapeCanvasProps> = ({
         glassType={glassType}
         customGlassTint={customGlassTint}
         isSliding={isSliding}
+        doorOperation={doorOperation}
         render3D={render3D}
         printMode={printMode}
         activeSegmentIndex={activeSegmentIndex}
@@ -590,6 +593,9 @@ const ShapeCanvas: React.FC<ShapeCanvasProps> = ({
           const { cx, cy, w: pw, h: ph } = getPanelCenter(
             shape, panelIdx, panels, panelWidths, svgVerts, drawW, drawH, width, height,
           );
+          if (doorOperation === 'folding' || doorOperation === 'pivot') {
+            return getDoorOperationIndicator(doorOperation, cx, cy, pw, ph, `opening-${panelIdx}`, printMode);
+          }
           if (render3D) {
             const lb = getOpening3DLeafBounds(dir, isSliding, cx, cy, pw, ph);
             return (

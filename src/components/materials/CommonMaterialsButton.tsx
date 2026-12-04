@@ -6,7 +6,7 @@ import { notify } from '@/utils/notifications';
 export function CommonMaterialsButton({ onAdded }: { onAdded: () => void }) {
   const [busy, setBusy] = useState(false);
   return <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-muted/20 p-3">
-    <p className="min-w-0 flex-1 text-sm text-muted-foreground">Common Patio, Galaxy, Folding and Window materials. Editable estimating allowances; purchase rates need entry. Existing materials are kept.</p>
+    <p className="min-w-0 flex-1 text-sm text-muted-foreground">Common Patio, Galaxy, Folding and Window materials. Folding quantities are provisional; Pivot needs your own checked profiles and hardware. Enter purchase rates before using either in a quote. Existing materials are kept.</p>
     <Button variant="outline" disabled={busy} onClick={async () => {
       setBusy(true);
       try {

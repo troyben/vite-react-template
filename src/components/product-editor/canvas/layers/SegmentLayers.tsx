@@ -11,7 +11,7 @@ import type { ShapeConfig, Segment } from '@/components/product-editor/types';
 import type { Matrix6 } from '../utils/chain-projection';
 import { getRealVertices, scaleVertices, getShapePath } from '../utils/shape-path';
 import { getPanelDividers, getPanelPolygonPoints, getPanelCenter } from '../utils/panels';
-import { getOpeningIndicator } from '../utils/opening-indicators';
+import { getOpeningIndicator, getDoorOperationIndicator } from '../utils/opening-indicators';
 import { renderPaneGlass, renderSubdivisionLines, renderPaneOpenings } from './PaneLayers';
 import type { PaneLayersProps } from './PaneLayers';
 
@@ -31,6 +31,7 @@ export interface SegmentRenderProps {
   glassFilter?: string;
   glassHighlight?: string;
   isSliding: boolean;
+  doorOperation?: 'hinged' | 'sliding' | 'folding' | 'pivot';
   render3D: boolean;
   printMode: boolean;
   /** Unique per segment, for the clipPath id. */
@@ -43,7 +44,7 @@ export function renderSegment(props: SegmentRenderProps): React.ReactNode {
   const {
     segment, segmentIndex, matrix, drawW, drawH, heightMm, shape,
     frameColor, frameStroke, dividerStroke, glassFill, glassFilter, glassHighlight,
-    isSliding, render3D, printMode, uid, selected,
+    isSliding, doorOperation, render3D, printMode, uid, selected,
   } = props;
 
   const widthMm = segment.width;
@@ -114,7 +115,9 @@ export function renderSegment(props: SegmentRenderProps): React.ReactNode {
           const { cx, cy, w: pw, h: ph } = getPanelCenter(
             shape, panelIdx, panels, panelWidths, svgVerts, drawW, drawH, widthMm, heightMm,
           );
-          return getOpeningIndicator(dir, isSliding, cx, cy, pw, ph, `seg-${segmentIndex}-opening-${panelIdx}`, printMode);
+          return doorOperation === 'folding' || doorOperation === 'pivot'
+            ? getDoorOperationIndicator(doorOperation, cx, cy, pw, ph, `seg-${segmentIndex}-opening-${panelIdx}`, printMode)
+            : getOpeningIndicator(dir, isSliding, cx, cy, pw, ph, `seg-${segmentIndex}-opening-${panelIdx}`, printMode);
         })}
         {renderPaneOpenings(paneProps)}
       </g>

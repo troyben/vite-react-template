@@ -37,6 +37,7 @@ export interface ChainCanvasProps {
   glassType: string;
   customGlassTint?: string;
   isSliding: boolean;
+  doorOperation?: 'hinged' | 'sliding' | 'folding' | 'pivot';
   render3D: boolean;
   printMode: boolean;
   /** Index into chain.segments of the currently selected segment. */
@@ -90,6 +91,7 @@ const ChainCanvas: React.FC<ChainCanvasProps> = ({
   glassType,
   customGlassTint,
   isSliding,
+  doorOperation,
   render3D,
   printMode,
   activeSegmentIndex,
@@ -330,6 +332,7 @@ const ChainCanvas: React.FC<ChainCanvasProps> = ({
         glassFilter,
         glassHighlight,
         isSliding,
+        doorOperation,
         render3D,
         printMode,
         uid,
