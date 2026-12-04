@@ -4,6 +4,22 @@
 
 import React from 'react';
 
+/** Schematic leaf marks for the door operations that do not use a hinged swing triangle. */
+export function getDoorOperationIndicator(
+  operation: 'folding' | 'pivot', panelCx: number, panelCy: number,
+  panelW: number, panelH: number, keyPrefix: string, printMode = false,
+): React.ReactNode {
+  const color = printMode ? '#000' : operation === 'folding' ? '#7c3aed' : '#0891b2';
+  const w = panelW * 0.72, h = panelH * 0.55;
+  const left = panelCx - w / 2, top = panelCy - h / 2;
+  return <g key={keyPrefix} fill="none" stroke={color} strokeWidth={printMode ? 2.5 : 2}>
+    {operation === 'folding' ? <path d={`M ${left} ${top} L ${left + w / 4} ${top + h} L ${left + w / 2} ${top} L ${left + 3 * w / 4} ${top + h} L ${left + w} ${top}`} />
+      : <><line x1={panelCx} y1={top} x2={panelCx} y2={top + h} strokeDasharray="4 3" />
+        <path d={`M ${left} ${panelCy} Q ${panelCx} ${top - h * 0.35} ${left + w} ${panelCy}`} />
+        <circle cx={panelCx} cy={panelCy} r={printMode ? 3 : 2} fill={color} /></>}
+  </g>;
+}
+
 /**
  * Render a dashed stroke as a set of short solid <line> segments. Used in
  * print mode because some SVG -> PDF converters drop `stroke-dasharray` when

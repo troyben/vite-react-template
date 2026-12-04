@@ -258,7 +258,7 @@ const ProductEditor = forwardRef<ProductEditorHandle, ProductEditorProps>(functi
                   : 'text-muted-foreground hover:text-foreground'
               }`}
               onClick={() =>
-                state.type === 'door' ? state.setDoorType('hinged') : state.setWindowType('hinged')
+                state.type === 'door' ? state.handleDoorOperationChange('hinged') : state.setWindowType('hinged')
               }
             >
               Hinged
@@ -271,11 +271,16 @@ const ProductEditor = forwardRef<ProductEditorHandle, ProductEditorProps>(functi
                   : 'text-muted-foreground hover:text-foreground'
               }`}
               onClick={() =>
-                state.type === 'door' ? state.setDoorType('sliding') : state.setWindowType('sliding')
+                state.type === 'door' ? state.handleDoorOperationChange('sliding') : state.setWindowType('sliding')
               }
             >
               Sliding
             </button>
+            {state.type === 'door' && (['folding', 'pivot'] as const).map(operation => <button
+              key={operation} type="button"
+              className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${state.doorType === operation ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+              onClick={() => state.handleDoorOperationChange(operation)}
+            >{operation === 'folding' ? 'Folding' : 'Pivot'}</button>)}
           </div>
 
           <div className="h-5 w-px bg-border" />
@@ -323,6 +328,7 @@ const ProductEditor = forwardRef<ProductEditorHandle, ProductEditorProps>(functi
             openingPanels={state.openingPanels}
             openingDirections={state.openingDirections}
             isSliding={state.isSliding}
+            doorOperation={state.type === 'door' ? state.doorType : undefined}
             panelDivisions={state.panelDivisions}
             panelDivisionHeights={state.panelDivisionHeights}
             panelDivisionWidths={state.panelDivisionWidths}

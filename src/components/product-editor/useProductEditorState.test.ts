@@ -24,15 +24,24 @@ describe('Material system selection', () => {
     expect(state.buildProductData().productFamily).toBeUndefined();
   });
   it('selects the matching product type and operation and round-trips the family', async () => {
-    for (const family of ['patio', 'galaxy', 'folding'] as const) {
+    for (const family of ['patio', 'galaxy', 'folding', 'pivot'] as const) {
       await act(() => state.handleMaterialSystemChange(family));
       const saved = state.buildProductData();
-      expect(saved).toMatchObject({ type: 'door', doorType: 'sliding', productFamily: family });
+      expect(saved).toMatchObject({ type: 'door', doorType: family === 'folding' ? 'folding' : family === 'pivot' ? 'pivot' : 'sliding', productFamily: family });
       await act(() => state.populateFromData(JSON.parse(JSON.stringify(saved))));
       expect(state.buildProductData().productFamily).toBe(family);
     }
     await act(() => state.handleMaterialSystemChange('window'));
     expect(state.buildProductData()).toMatchObject({ type: 'window', productFamily: 'window' });
+  });
+  it('keeps the selected door operation and clears incompatible material systems', async () => {
+    await act(() => state.handleTypeChange('door'));
+    await act(() => state.handleDoorOperationChange('pivot'));
+    expect(state.buildProductData()).toMatchObject({ doorType: 'pivot', productFamily: 'pivot' });
+    await act(() => state.handleDoorOperationChange('folding'));
+    expect(state.buildProductData()).toMatchObject({ doorType: 'folding', productFamily: 'folding' });
+    await act(() => state.handleDoorOperationChange('hinged'));
+    expect(state.buildProductData().productFamily).toBeUndefined();
   });
   it('keeps legacy drawings without a family and clears stale families on type changes', async () => {
     await act(() => state.populateFromData({ type: 'door', doorType: 'hinged', width: 900, height: 2100, unit: 'mm', panels: 1 }));

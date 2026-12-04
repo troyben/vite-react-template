@@ -297,7 +297,7 @@ export function calculateHardwareItems(product: ProductData, materials: Material
   }
 
   // Hinges: 2 per hinged opening (panel-level hinged + pane-level hinged)
-  const hingedCount = (isSliding ? 0 : openingPanelCount) + paneHingedCount;
+  const hingedCount = (operationType === 'hinged' ? openingPanelCount : 0) + paneHingedCount;
   if (hingedCount > 0) {
     const hingeMat = findMaterial(
       applicable.filter(m => m.properties?.hardwareType === 'hinge'),

@@ -28,6 +28,7 @@ export function extractShapeCanvasProps(
       (sketchData.type === 'door' && sketchData.doorType === 'sliding') ||
       (sketchData.type === 'window' && sketchData.windowType === 'sliding') ||
       false,
+    doorOperation: sketchData.type === 'door' ? sketchData.doorType : undefined,
     panelDivisions: normalizePanelDivisions(
       sketchData.panelDivisions,
       sketchData.panelDivisionHeights,
