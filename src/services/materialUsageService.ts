@@ -9,7 +9,7 @@ export interface UsageRule {
 export interface MaterialUsageProperties extends Record<string, unknown> {
   usageRule?: UsageRule;
   applicableTo?: 'door' | 'window' | 'both';
-  operationType?: 'any' | 'hinged' | 'sliding';
+  operationType?: 'any' | 'hinged' | 'sliding' | 'folding' | 'pivot';
   productFamily?: import('./materialSystems').MaterialSystem;
   stockLength?: number;
   provisional?: boolean;
@@ -33,5 +33,7 @@ export function usageSummary(material: Material): string {
   if (!rule?.enabled) return 'Not included automatically';
   const scope = material.properties?.applicableTo === 'door' ? 'doors' : material.properties?.applicableTo === 'window' ? 'windows' : 'doors & windows';
   const basis = USAGE_OPTIONS.find(o => o.value === rule.basis)?.label.toLowerCase() ?? rule.basis;
-  return `${rule.quantity} ${usageUnit(material.unit)} · ${basis} · ${scope}`;
+  const family = material.properties?.productFamily;
+  const operation = material.properties?.operationType;
+  return `${rule.quantity} ${usageUnit(material.unit)} · ${basis} · ${scope}${family ? ` · ${family} system` : ''}${operation && operation !== 'any' ? ` · ${operation} only` : ''}`;
 }

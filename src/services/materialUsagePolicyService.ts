@@ -4,7 +4,7 @@ import { defaultUsage, type MaterialUsageProperties, type UsageRule } from './ma
 
 export interface UsagePolicy {
   units: { value: MaterialUnit; label: string }[];
-  operations: { value: 'any' | 'hinged' | 'sliding'; label: string }[];
+  operations: { value: 'any' | 'hinged' | 'sliding' | 'folding' | 'pivot'; label: string }[];
   forcedOperation?: 'hinged' | 'sliding';
   requirement?: string;
   bases: { value: UsageRule['basis']; label: string; quantityLabel: string; help: string }[];

@@ -19,6 +19,7 @@ export function MaterialSystemFields({ properties, onChange }: {
       }}><SelectTrigger id="material-system" className="w-full"><SelectValue>{MATERIAL_SYSTEMS.find(s => s.value === properties.productFamily)?.label || 'Any system'}</SelectValue></SelectTrigger>
         <SelectContent><SelectItem value="any">Any system</SelectItem>{MATERIAL_SYSTEMS.map(s => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}</SelectContent>
       </Select>
+      <p className="text-xs text-muted-foreground">Choose the profile system this material belongs to. A quotation uses it only when the door or window drawing selects the same system. Pivot has no preset materials: add the actual profiles and hardware with checked quantities.</p>
     </div>
     <div className="space-y-2"><Label htmlFor="stock-length">Stock length (metres, optional)</Label>
       <Input id="stock-length" type="number" min="0.001" max="100" step="0.001" value={properties.stockLength ?? ''}

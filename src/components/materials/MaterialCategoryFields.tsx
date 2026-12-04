@@ -12,7 +12,7 @@ const fields = {
   glass: { title: 'Glass properties', label: 'Glass type', key: 'glassType',
     options: { clear: 'Clear', frosted: 'Frosted', 'custom-tint': 'Custom Tint' } },
   hardware: { title: 'Hardware properties', label: 'Hardware type', key: 'hardwareType',
-    options: { handle: 'Handle', lock: 'Lock', hinge: 'Hinge', roller: 'Roller' } },
+    options: { handle: 'Handle', lock: 'Lock', hinge: 'Hinge', roller: 'Roller', folding_hardware: 'Folding hardware', pivot_hardware: 'Pivot hardware' } },
 };
 export function MaterialCategoryFields({ category, properties, onChange }: {
   category: MaterialCategory; properties: MaterialUsageProperties; onChange: (values: MaterialUsageProperties) => void;

@@ -36,11 +36,15 @@ export function summarizeOpeningTypes(sketch: ProductData): string {
   };
 
   const addOpening = (
-    openingType: 'hinged' | 'sliding' | undefined,
+    openingType: 'hinged' | 'sliding' | 'folding' | 'pivot' | undefined,
     direction: OpeningDirection | undefined,
   ) => {
     if (openingType === 'sliding') {
       labels.add('Sliding');
+      return;
+    }
+    if (openingType === 'folding' || openingType === 'pivot') {
+      labels.add(openingType === 'folding' ? 'Folding' : 'Pivot');
       return;
     }
     const dirLabel = directionLabel(direction);
@@ -51,6 +55,9 @@ export function summarizeOpeningTypes(sketch: ProductData): string {
     }
   };
 
+  if (sketch.type === 'door' && (sketch.doorType === 'folding' || sketch.doorType === 'pivot')) {
+    labels.add(sketch.doorType === 'folding' ? 'Folding' : 'Pivot');
+  }
   if (sketch.openingPanes && sketch.openingPanes.length > 0) {
     for (const pane of sketch.openingPanes) {
       addOpening(pane.openingType, pane.openingDirection);
@@ -84,7 +91,9 @@ export function buildSketchDescription(data: ProductData): string {
   if (connectors.length > 0 && segments.length > 1) {
     const widths = segments.map((s) => Math.round(s.width)).join('+');
     const angles = connectors.map((c) => formatBend(bendFromInterior(c.angle))).join(', ');
-    const kind = data.type === 'door' ? 'door' : 'window';
+    const kind = data.type === 'door'
+      ? `${data.doorType === 'folding' || data.doorType === 'pivot' ? `${data.doorType} ` : ''}door`
+      : 'window';
     return `Corner ${kind} ${widths}mm x ${Math.round(data.height)}mm @ ${angles}`;
   }
 

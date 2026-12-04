@@ -19,7 +19,7 @@ export type ProductEditorTabKey = 'shape' | 'dimensions' | 'appearance' | 'openi
 const DEFAULTS = {
   shape: { type: 'rectangle' as const } as ShapeConfig,
   type: 'window' as 'window' | 'door',
-  doorType: 'hinged' as 'hinged' | 'sliding',
+  doorType: 'hinged' as 'hinged' | 'sliding' | 'folding' | 'pivot',
   windowType: 'hinged' as 'hinged' | 'sliding',
   width: 1000,
   height: 1000,
@@ -62,7 +62,7 @@ export function useProductEditorState() {
   // Product state
   const [type, setType] = useState<'window' | 'door'>(DEFAULTS.type);
   const [productFamily, setProductFamily] = useState<MaterialSystem | undefined>();
-  const [doorType, setDoorType] = useState<'hinged' | 'sliding'>(DEFAULTS.doorType);
+  const [doorType, setDoorType] = useState<'hinged' | 'sliding' | 'folding' | 'pivot'>(DEFAULTS.doorType);
   const [windowType, setWindowType] = useState<'hinged' | 'sliding'>(DEFAULTS.windowType);
   const [width, setWidthState] = useState<number>(DEFAULTS.width);
   const [height, setHeightState] = useState<number>(DEFAULTS.height);
@@ -150,6 +150,16 @@ export function useProductEditorState() {
       setType(product.type);
       if (product.doorType) setDoorType(product.doorType);
     }
+  }, []);
+  const handleDoorOperationChange = useCallback((operation: 'hinged' | 'sliding' | 'folding' | 'pivot') => {
+    setDoorType(operation);
+    setProductFamily(current => {
+      if (operation === 'folding') return 'folding';
+      if (operation === 'pivot') return 'pivot';
+      if (current === 'folding' || current === 'pivot') return undefined;
+      if (operation === 'hinged' && (current === 'patio' || current === 'galaxy')) return undefined;
+      return current;
+    });
   }, []);
 
   const syncPanelWidths = useCallback((newWidths: number[], totalWidth: number) => {
@@ -286,7 +296,7 @@ export function useProductEditorState() {
     shape, setShape, setShapeType, updateShapeConfig, rotateShape,
     // Product state
     type, setType,
-    productFamily, setProductFamily, handleMaterialSystemChange,
+    productFamily, setProductFamily, handleMaterialSystemChange, handleDoorOperationChange,
     doorType, setDoorType,
     windowType, setWindowType,
     width, setWidth,
