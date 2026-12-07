@@ -1,15 +1,15 @@
-export interface DescribedOption { value: string; label: string; description: string }
+export interface DescribedOption { value: string; label: string; description: string; calculation?: string }
 export function matchesOption(option: DescribedOption, query: string) {
   return `${option.label} ${option.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase());
 }
 export const PROFILE_OPTIONS: DescribedOption[] = [
-  { value: 'none', label: '— None —', description: 'No profile type selected. Choose a type to enable the relevant automatic usage settings.' },
-  { value: 'outer_frame', label: 'Outer Frame', description: 'The perimeter frame around the entire window or door opening.' },
-  { value: 'mullion', label: 'Mullion', description: 'Vertical divider bars between panels within the frame.' },
-  { value: 'transom', label: 'Transom', description: 'Inner horizontal or vertical bars that subdivide a panel into smaller panes in the sketch editor.' },
-  { value: 'corner_post', label: 'Corner Post', description: 'Profiles joining connected sections at a corner.' },
-  { value: 'horizontal', label: 'Head / sill / track', description: 'Horizontal profile estimated from the product width.' },
-  { value: 'vertical', label: 'Jamb / vertical section', description: 'Vertical profile estimated from the product height. Use quantity 2 for both sides.' },
-  { value: 'panel_frame', label: 'Panel frame / glazing bead', description: 'Gross combined perimeter of all panels, before fabrication deductions.' },
-  { value: 'opening_frame', label: 'Opening sash / slider', description: 'Gross combined perimeter of panels and panes marked as opening in the drawing.' },
+  { value: 'none', label: '— None —', description: 'Choose the part of the frame that uses this material.', calculation: 'The profile type determines which drawing measurement automatic usage multiplies by your material quantity.' },
+  { value: 'outer_frame', label: 'Outer Frame', description: 'One profile running around the entire outside edge of the door or window.', calculation: 'Uses the outside perimeter (top + bottom + both sides for a rectangle). Enter 1 m per metre for one run. If this same material already has separate top, bottom and side rules, it would be counted twice.' },
+  { value: 'mullion', label: 'Mullion', description: 'Vertical divider bars between panels inside the outer frame.', calculation: 'Uses (panel count − 1) × product height. Enter 1 m per metre for one profile on each divider. This does not measure the two outer sides.' },
+  { value: 'transom', label: 'Transom', description: 'Inner bars that subdivide a panel into smaller panes in the sketch editor.', calculation: 'Adds the lengths of the internal pane dividers configured in the drawing. Enter 1 m per metre for one profile along each measured divider. It does not measure the outer top or bottom.' },
+  { value: 'corner_post', label: 'Corner Post', description: 'Vertical posts joining connected door or window sections at corners.', calculation: 'Uses connector count × product height. Enter 1 m per metre for one post at each connector; a drawing without connected sections has no corner-post usage.' },
+  { value: 'horizontal', label: 'Head / sill / track', description: 'A horizontal profile at the outer top or bottom, such as FT or FB.', calculation: 'Uses product width. Enter 1 m per metre for one top or one bottom profile; use separate materials for FT and FB if they differ. Enter 2 only if the same material covers both edges.' },
+  { value: 'vertical', label: 'Jamb / vertical section', description: 'A vertical profile at the left or right outer side, such as FS.', calculation: 'Uses product height. Enter 1 m per metre for one side, or 2 m per metre for both outer sides. This is different from a Mullion between panels.' },
+  { value: 'panel_frame', label: 'Panel frame / glazing bead', description: 'Profile around every panel, including fixed panels.', calculation: 'Adds the gross perimeter of all panels before fabrication deductions. Enter 1 m per metre for one run around each panel; this is not the outside perimeter of the whole product.' },
+  { value: 'opening_frame', label: 'Opening sash / slider', description: 'Profile around panels or panes marked as opening in the drawing.', calculation: 'Adds the gross perimeter of opening panels and opening panes only. Enter 1 m per metre for one run around each opening; fixed panels are excluded.' },
 ];

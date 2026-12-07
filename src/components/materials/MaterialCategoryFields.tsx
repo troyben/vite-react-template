@@ -21,6 +21,7 @@ export function MaterialCategoryFields({ category, properties, onChange }: {
   const field = fields[category];
   const value = String(properties[field.key] || 'none');
   const options: Record<string, string> = field.options;
+  const selectedProfile = category === 'frame_profile' ? PROFILE_OPTIONS.find(option => option.value === value) ?? PROFILE_OPTIONS[0] : undefined;
   return <section className="space-y-4 rounded-lg border p-4">
     <h3 className="font-medium">{field.title}</h3>
     <div className="grid gap-4 sm:grid-cols-2">
@@ -35,5 +36,11 @@ export function MaterialCategoryFields({ category, properties, onChange }: {
         <Input id="thickness" type="number" step="0.1" min="0" value={typeof properties.thickness === 'number' ? properties.thickness : ''}
           onChange={e => onChange({ ...properties, thickness: e.target.value === '' ? undefined : Number(e.target.value) })} placeholder="e.g. 4" /></div>}
     </div>
+    {selectedProfile && <div className="rounded-md border bg-muted/30 p-3 text-sm" aria-live="polite">
+      <p className="font-medium">{selectedProfile.label}</p>
+      <p className="mt-1 text-muted-foreground">{selectedProfile.description}</p>
+      <p className="mt-2"><span className="font-medium">Calculation: </span>{selectedProfile.calculation}</p>
+      {value !== 'none' && <p className="mt-2 text-xs text-muted-foreground">The examples assume Unit is Per Meter. Your usage quantity is multiplied by this measurement and by the number of doors or windows quoted.</p>}
+    </div>}
   </section>;
 }
